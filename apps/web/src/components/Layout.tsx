@@ -4,6 +4,7 @@ import { Logo } from './Logo'
 import { ServerWakingBanner } from './ui'
 import { warmUp } from '../lib/api'
 import { historyAvailable } from '../lib/history'
+import { applyRouteMeta } from '../lib/meta'
 
 const LARGE_TEXT_KEY = 'humanobill:texto-grande'
 const LARGE_TEXT_CLASS = 'texto-grande' // definida em index.css: sobe a base para 125%
@@ -71,6 +72,9 @@ export default function Layout() {
   }, [])
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [pathname])
+  useEffect(() => {
+    applyRouteMeta(pathname)
   }, [pathname])
   // Links com âncora (ex.: "Como funciona"): rola até o alvo e leva o foco a ele, se aceitar foco.
   useEffect(() => {
