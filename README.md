@@ -25,7 +25,7 @@
 <p align="center">
   <img src="docs/img/marcacao.png" width="200" alt="Cobranças com problema marcadas em amarelo sobre a imagem da fatura">
   <img src="docs/img/glossario-termo.png" width="200" alt="Toque em TUSD abre a definição curta e o link para o glossário">
-  <img src="docs/img/painel.png" width="200" alt="Painel coletivo anonimizado: 83% das faturas de celular enviadas tinham serviço extra">
+  <img src="docs/img/painel.png" width="200" alt="Painel coletivo anonimizado, aqui com dados de teste: a porcentagem de faturas com cada tipo de cobrança indevida">
   <img src="docs/img/whatsapp.png" width="200" alt="Simulador de conversa no WhatsApp com o resumo da fatura e o link do resultado">
 </p>
 
@@ -116,7 +116,7 @@ Custo de operação: **R$ 0/mês** (free tiers).
 - **874 testes em Rust** (regras com caso positivo/negativo/borda, golden tests das 10 faturas sintéticas, cenários Gherkin, determinismo, privacidade dos logs, rate limit, webhook do WhatsApp) e **347 no front** (Vitest + Testing Library).
 - Requisitos com critérios de aceite em **BDD (Gherkin)**: [`docs/02-requisitos.md`](./docs/02-requisitos.md).
 - CI: `fmt`, `clippy -D warnings`, testes, `cargo audit`, lint e build do front.
-- Desempenho em produção: rotas sem IA com p50 ≈ 300 ms; análise com IA p50 ≈ 9,5 s.
+- Desempenho em produção (medição da equipe na fase on-line, sem relatório no repositório): rotas sem IA com p50 ≈ 300 ms; análise com IA p50 ≈ 9,5 s.
 - **Só dados fictícios:** as faturas de exemplo são de marcas inventadas (Vivaz Telecom, Luzia Energia, Banco Aurora, Aurora Card) — `fixtures/`. Do extrato e da fatura do cartão, a IA lê só o que o banco cobrou: Pix, compras, nomes de lojas, agência, conta e número do cartão não são extraídos.
 
 ## Rodando localmente

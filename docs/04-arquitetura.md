@@ -87,7 +87,7 @@ Pontos-chave:
 | `POST` | `/analyses` | multipart `file` + `consent=true`. Retorna `201 Analysis` |
 | `POST` | `/analyses/demo/:sample` | cria uma análise a partir de uma fixture (`telecom-1`, `energia-1`…) |
 | `GET` | `/analyses/:id` | retorna `Analysis`, ou `410 Gone` se expirou |
-| `PATCH` | `/analyses/:id` | corpo `{answers?, corrections?, paid?}`. Reavalia e retorna `Analysis` |
+| `PATCH` | `/analyses/:id` | corpo `{answers?, paid?, bill?}` (`bill` é a fatura corrigida pelo usuário, RF05). Reavalia e retorna `Analysis` |
 | `POST` | `/analyses/:id/dispute` | corpo `{finding_ids, protocol?}`. Retorna `{text, steps[], call_script[], …}`: a contestação (RF11/RF12) e o roteiro de ligação (RF17, `call_script[]` com `{title, say}`). `protocol` aceita só dígitos e hífen, até 30 caracteres |
 | `POST` | `/comparisons` | corpo `{analysis_ids: [a, b]}` (em qualquer ordem). Só lê, nada é gravado, e vale o mesmo rate limit por IP das demais escritas. Retorna `{kind, provider_name, before_month, after_month, before_total_cents, after_total_cents, total_delta_cents, total_delta_pct, added[], removed[], changed[], unchanged[]}` (RF16) |
 | `GET` | `/stats` | painel coletivo anonimizado (#62). Conta só análises enviadas (`source = 'upload'`) e não expiradas, nunca as de demo. Retorna `{min_group, kinds[], rules[]}`: `kinds[]` com `{kind, total, has_hidden_findings}` e `rules[]` com `{rule_id, title, kind, severity, count, percent}`. **K-anonimato:** grupo com menos de 5 análises não aparece (`total` vira `null` e a regra sai de `rules[]`). Sem empresa, sem valor, sem ids. Cache em memória de 5 minutos; `Cache-Control: public, max-age=60` |
