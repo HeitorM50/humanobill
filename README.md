@@ -5,6 +5,7 @@
 
 **🔗 Demo:** [humanobill.vercel.app](https://humanobill.vercel.app) — clique em *Testar com fatura de exemplo* (sem cadastro)
 **🎬 Vídeo (3 min):** [youtu.be/BwDiTs2VVTY](https://youtu.be/BwDiTs2VVTY)
+**🧾 Ver um exemplo direto:** [celular](https://humanobill.vercel.app/exemplo/telecom-1) · [luz](https://humanobill.vercel.app/exemplo/energia-1) · [extrato](https://humanobill.vercel.app/exemplo/extrato-1) · [cartão](https://humanobill.vercel.app/exemplo/cartao-1)
 **🏆 Hack Brasil 2026** · trilha *Pagamentos & finanças*
 
 <p align="center">
@@ -112,7 +113,7 @@ Custo de operação: **R$ 0/mês** (free tiers).
 
 ## Qualidade
 
-- **874 testes em Rust** (regras com caso positivo/negativo/borda, golden tests das 10 faturas sintéticas, cenários Gherkin, determinismo, privacidade dos logs, rate limit, webhook do WhatsApp) e **344 no front** (Vitest + Testing Library).
+- **874 testes em Rust** (regras com caso positivo/negativo/borda, golden tests das 10 faturas sintéticas, cenários Gherkin, determinismo, privacidade dos logs, rate limit, webhook do WhatsApp) e **347 no front** (Vitest + Testing Library).
 - Requisitos com critérios de aceite em **BDD (Gherkin)**: [`docs/02-requisitos.md`](./docs/02-requisitos.md).
 - CI: `fmt`, `clippy -D warnings`, testes, `cargo audit`, lint e build do front.
 - Desempenho em produção: rotas sem IA com p50 ≈ 300 ms; análise com IA p50 ≈ 9,5 s.
@@ -120,7 +121,17 @@ Custo de operação: **R$ 0/mês** (free tiers).
 
 ## Rodando localmente
 
-Requisitos: Rust estável, Node 24+ e Docker.
+### Com Docker (um comando)
+
+```bash
+docker compose up --build
+```
+
+Front em http://localhost:5173 e API em http://localhost:8099/health (as migrations rodam sozinhas). Sem `GEMINI_API_KEY`, as faturas de exemplo funcionam; para analisar uma fatura sua: `GEMINI_API_KEY=... docker compose up --build`. Para limpar: `docker compose down -v`.
+
+### Sem Docker
+
+Requisitos: Rust estável, Node 24+ e Docker (só para o Postgres).
 
 ```bash
 # 1. Banco local
@@ -133,7 +144,7 @@ cargo run -p humanobill-api
 # Opcional: GEMINI_API_KEY=... para analisar faturas enviadas (sem ela, os exemplos funcionam)
 
 # 3. Front em http://localhost:5173
-cd apps/web && npm install && VITE_API_URL=http://localhost:8099 npm run dev
+cd apps/web && npm ci && VITE_API_URL=http://localhost:8099 npm run dev
 ```
 
 Testes: `cargo test --all` e `cd apps/web && npm test`.

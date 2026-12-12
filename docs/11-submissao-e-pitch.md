@@ -2,6 +2,8 @@
 
 Material para as issues #45 (vídeo), #46 (submissão) e #50 (final). O que depende de ação humana está marcado com **👤**.
 
+> **Nota (12/12/2026):** este documento guarda o roteiro e os textos escritos para a submissão da fase on-line, e alguns números ficaram para trás. O estado atual está no [README](../README.md): 24 regras, 874 testes em Rust e 347 no front, e 4 tipos de conta (telecom, luz, extrato bancário e cartão de crédito).
+
 ## 1. Textos da submissão (item 7.2) — copiar e colar no painel
 
 **Nome:** HumanoBill
