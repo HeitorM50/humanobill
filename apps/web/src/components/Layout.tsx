@@ -55,7 +55,7 @@ const NAV_LINKS = [
 // Sem localStorage a lista de contas não funciona, então o link nem aparece.
 const NAV_LINKS_SEM_HISTORICO = NAV_LINKS.filter((l) => l.to !== '/minhas-contas')
 // O painel coletivo (#62) é discreto: só no rodapé, para não disputar espaço na navegação.
-const PANEL_LINK = { to: '/painel', label: 'O que já encontramos' }
+const PANEL_LINK = { to: '/painel', label: 'Painel coletivo' }
 // O simulador do bot de WhatsApp (#58) também fica só no rodapé.
 const SIM_LINK = { to: '/simulador-whatsapp', label: 'Simulador de conversa' }
 
