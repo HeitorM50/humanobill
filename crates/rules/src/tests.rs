@@ -562,3 +562,74 @@ fn perguntas_de_energia_com_ids_estaveis() {
         .collect();
     assert_eq!(ids, vec!["ENE-04:ciclo", "ENE-07:i6", "ENE-07:i9"]);
 }
+
+// #93: achados sobre as mesmas cobranças não podem somar mais que elas.
+fn on_items(sev: Severity, cents: Cents, items: &[&str]) -> Finding {
+    Finding {
+        item_refs: items.iter().map(|s| s.to_string()).collect(),
+        ..finding(sev, cents)
+    }
+}
+
+#[test]
+fn total_sem_soma_dupla_conta_o_maior_dos_mesmos_itens() {
+    let a = on_items(Severity::Suspicious, 9920, &["i1", "i2"]);
+    // Mesmo conjunto em outra ordem e com repetição.
+    let b = on_items(Severity::Suspicious, 25920, &["i2", "i1", "i2"]);
+    assert_eq!(deduped_total(&[&a, &b]), 25920);
+}
+
+#[test]
+fn total_sem_soma_dupla_soma_itens_diferentes() {
+    let a = on_items(Severity::Unlawful, 1290, &["i1"]);
+    let b = on_items(Severity::Unlawful, 990, &["i2"]);
+    // Conjunto que contém o outro ainda é outro conjunto: soma.
+    let c = on_items(Severity::Unlawful, 500, &["i1", "i2"]);
+    assert_eq!(deduped_total(&[&a, &b, &c]), 2780);
+}
+
+#[test]
+fn total_sem_soma_dupla_conta_cada_achado_sem_itens() {
+    let a = finding(Severity::Unlawful, 1290);
+    let b = finding(Severity::Unlawful, 1290);
+    assert!(a.item_refs.is_empty());
+    assert_eq!(deduped_total(&[&a, &b]), 2580);
+}
+
+#[test]
+fn total_sem_soma_dupla_nao_depende_da_ordem() {
+    let fs = [
+        on_items(Severity::Suspicious, 9920, &["i1", "i2"]),
+        finding(Severity::Unlawful, 300),
+        on_items(Severity::Unlawful, 1290, &["i3"]),
+        on_items(Severity::Suspicious, 25920, &["i2", "i1"]),
+        finding(Severity::Unlawful, 200),
+    ];
+    let expected = 25920 + 300 + 1290 + 200;
+    let mut refs: Vec<&Finding> = fs.iter().collect();
+    assert_eq!(deduped_total(&refs), expected);
+    refs.reverse();
+    assert_eq!(deduped_total(&refs), expected);
+    refs.rotate_left(2);
+    assert_eq!(deduped_total(&refs), expected);
+}
+
+#[test]
+fn total_sem_soma_dupla_satura_com_itens_diferentes() {
+    let a = on_items(Severity::Unlawful, i64::MAX, &["i1"]);
+    let b = on_items(Severity::Unlawful, i64::MAX, &["i2"]);
+    assert_eq!(deduped_total(&[&a, &b]), i64::MAX);
+}
+
+#[test]
+fn recuperavel_conta_uma_vez_os_mesmos_itens() {
+    let f = [
+        on_items(Severity::Unlawful, 1290, &["i1", "i2"]),
+        on_items(Severity::Unlawful, 2000, &["i1", "i2"]),
+        // Suspeito não entra no recuperável.
+        on_items(Severity::Suspicious, 5000, &["i3"]),
+    ];
+    assert_eq!(recoverable_cents(&f, None), 2000);
+    assert_eq!(recoverable_cents(&f, Some(false)), 2000);
+    assert_eq!(recoverable_cents(&f, Some(true)), 4000);
+}

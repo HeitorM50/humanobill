@@ -7,6 +7,7 @@ use humanobill_core::{
     BillKind, Cents, Dispute, DisputeCallStep, DisputeStep, ExtractedBill, Finding, Severity,
 };
 
+use crate::deduped_total;
 use crate::text::brl;
 
 pub const DISCLAIMER: &str = "Conteúdo informativo, não é orientação jurídica.";
@@ -34,9 +35,11 @@ pub fn build(
         return Err(DisputeError::NotDisputable(f.id.clone()));
     }
 
+    // Sem soma dupla: achados sobre as mesmas cobranças contam uma vez (`deduped_total`).
     // Soma saturada: valores absurdos vindos de fora não podem dar panic (debug) nem
     // enrolar (release). Mesma política do `saturating_mul(2)` do dobro abaixo.
-    let total_cents: Cents = selected
+    let total_cents = deduped_total(selected);
+    let plain_sum: Cents = selected
         .iter()
         .fold(0, |acc: Cents, f| acc.saturating_add(f.amount_cents));
     let month = month_pt(&bill.reference_month);
@@ -75,7 +78,11 @@ pub fn build(
             base
         ));
     }
-    t.push_str(&format!("\nTotal contestado: {}.\n\n", brl(total_cents)));
+    t.push_str(&format!("\nTotal contestado: {}.\n", brl(total_cents)));
+    if total_cents < plain_sum {
+        t.push_str(OVERLAP_NOTE);
+    }
+    t.push('\n');
 
     let double_rule = double_rule(bill.kind);
     match paid {
@@ -126,6 +133,10 @@ pub fn build(
     })
 }
 
+/// Vai logo depois do "Total contestado" quando o total ficou menor que a soma simples.
+const OVERLAP_NOTE: &str =
+    "Algumas cobranças aparecem em mais de um problema e foram contadas uma vez só no total.\n";
+
 /// Banco e cartão: pede resposta em 7 dias corridos, sem citar decreto. O Decreto
 /// 13.135/2026 (SAC) dá esse prazo, mas não está claro se vale para todo banco
 /// (docs/03, Banco: "a validar").
@@ -164,9 +175,7 @@ pub fn call_script(
         title: title.into(),
         say,
     };
-    let total: Cents = selected
-        .iter()
-        .fold(0, |acc: Cents, f| acc.saturating_add(f.amount_cents));
+    let total = deduped_total(selected);
     let month = month_pt(&bill.reference_month);
     let due = bill.due_date.format("%d/%m/%Y");
 
