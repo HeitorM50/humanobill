@@ -41,7 +41,7 @@ Cobrança por **serviço não contratado é o problema de consumo nº 1 do Brasi
 4. **Calcula** — quanto parece indevido e quanto dá para recuperar (em dobro, se já foi pago).
 5. **Contesta** — texto pronto para colar no chat/WhatsApp/e-mail da empresa, com o passo a passo (SAC → Anatel → consumidor.gov.br; distribuidora → ouvidoria → ANEEL; ou SAC do banco → ouvidoria → Banco Central) e os prazos.
 
-Pensado para quem tem pressa e para quem tem dificuldade: mobile-first, Lighthouse **acessibilidade 100**, severidade sempre com ícone + texto, linguagem sem juridiquês.
+Pensado para quem tem pressa e para quem tem dificuldade: mobile-first, Lighthouse **acessibilidade 100** ([medição de 12/12/2026](./docs/qualidade/lighthouse.md)), severidade sempre com ícone + texto, linguagem sem juridiquês.
 
 **Para entender a conta**
 - **Marcação na fatura:** as cobranças com problema aparecem marcadas em amarelo sobre a imagem da própria fatura.
@@ -128,6 +128,19 @@ docker compose up --build
 ```
 
 Front em http://localhost:5173 e API em http://localhost:8099/health (as migrations rodam sozinhas). Sem `GEMINI_API_KEY`, as faturas de exemplo funcionam; para analisar uma fatura sua: `GEMINI_API_KEY=... docker compose up --build`. Para limpar: `docker compose down -v`.
+
+#### O que funciona sem as chaves externas
+
+A API sobe só com `DATABASE_URL` e `CORS_ORIGIN`. As outras chaves são opcionais: sem elas, a função correspondente fica desligada com uma mensagem clara, e o resto continua funcionando.
+
+| Variável | O que liga | Sem ela |
+|---|---|---|
+| `GEMINI_API_KEY` | Análise de fatura enviada (PDF ou foto) e o botão "Analisar com IA de verdade" | As faturas de exemplo funcionam normalmente; o envio responde 503 com "A leitura por IA está indisponível agora. Use uma fatura de exemplo" |
+| `RESEND_API_KEY` e `RESEND_FROM` | Lembrete por e-mail no fim do prazo da empresa | O formulário de lembrete avisa que ele não está disponível agora |
+| `CRON_SECRET` | Rota interna que envia os lembretes vencidos (chamada pelo GitHub Actions) | A rota responde 503 |
+| `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`, `WHATSAPP_TOKEN` e `WHATSAPP_PHONE_ID` | Bot real no WhatsApp | O webhook responde 404; o simulador de conversa (`/simulador-whatsapp`) funciona sempre |
+
+Todas estão documentadas em [`.env.example`](./.env.example).
 
 ### Sem Docker
 
