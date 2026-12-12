@@ -87,9 +87,14 @@ export function SendChoice() {
           <Button className={CHOICE} onClick={() => setSource('arquivo')}>Enviar a minha fatura</Button>
           <Button variant="secondary" className={CHOICE} onClick={() => setSource('exemplo')}>Usar uma fatura de exemplo</Button>
         </div>
-        <p className="flex items-center gap-2 text-caption text-muted">
-          <Icon name="lock" size={16} />
-          Seus dados pessoais não são guardados.
+        <p className="flex gap-2 text-caption text-muted">
+          <span className="flex h-[1.5em] items-center">
+            <Icon name="lock" size={16} />
+          </span>
+          <span>
+            O arquivo da fatura não é guardado, e nome, CPF e endereço não são extraídos.{' '}
+            <Link to="/privacidade" className="font-semibold text-accent underline underline-offset-4">Como cuidamos dos seus dados</Link>
+          </span>
         </p>
       </>
     )
