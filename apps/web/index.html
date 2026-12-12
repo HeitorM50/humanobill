@@ -41,46 +41,77 @@
   <body>
     <div id="root"></div>
     <noscript>
+      <header>
+        <p><a href="/">HumanoBill</a></p>
+        <nav aria-label="Principal">
+          <ul>
+            <li><a href="/#como-funciona">Como funciona</a></li>
+            <li><a href="/analisar">Enviar minha fatura</a></li>
+            <li><a href="/guiado">Passo a passo, com botões grandes</a></li>
+            <li><a href="/glossario">Glossário</a></li>
+            <li><a href="/privacidade">Privacidade</a></li>
+          </ul>
+        </nav>
+      </header>
       <main>
-        <h1>HumanoBill: sua conta, em português claro</h1>
-        <p>O HumanoBill lê a sua fatura e explica cada linha em linguagem simples. Ele aponta cobranças indevidas ou suspeitas, mostra o artigo da lei e entrega a contestação pronta para copiar. É grátis e não precisa de cadastro.</p>
-        <h2>Para quem é</h2>
-        <p>Para quem paga as próprias contas e não sabe se está sendo cobrado certo. Funciona com 4 tipos de conta, em PDF ou foto: telecom (celular, internet e TV), conta de luz, extrato da conta no banco e fatura do cartão de crédito.</p>
-        <h2>Como funciona, em 5 passos</h2>
-        <p>Você envia o PDF ou uma foto da fatura, e o HumanoBill:</p>
+        <h1>Sua conta, em português claro.</h1>
+        <p>Descubra em segundos se você está pagando o que não deve, e conteste com o texto pronto.</p>
+        <p>Grátis e sem cadastro. Funciona com fatura de celular, internet e TV, conta de luz, extrato do banco e fatura do cartão de crédito.</p>
+        <p>O arquivo da fatura não é guardado, e nome, CPF e endereço não são extraídos. <a href="/privacidade">Como cuidamos dos seus dados</a></p>
+        <h2>Como funciona</h2>
         <ol>
-          <li><strong>Entende</strong>: cada item da fatura ganha uma frase simples, como "Imposto estadual cobrado sobre a energia".</li>
-          <li><strong>Detecta</strong>: 24 regras apontam o que está indevido ou suspeito, sempre com o trecho original da fatura e o artigo da lei.</li>
-          <li><strong>Pergunta</strong>: "Você contratou este serviço?" Um toque em "Não contratei" reavalia na hora.</li>
-          <li><strong>Calcula</strong>: quanto parece indevido e quanto dá para recuperar, em dobro se já foi pago.</li>
-          <li><strong>Contesta</strong>: entrega o texto pronto para colar no chat, WhatsApp ou e-mail da empresa, com o passo a passo de onde reclamar (SAC, agência reguladora, consumidor.gov.br ou Banco Central) e os prazos.</li>
+          <li><strong>Envie</strong>: mande o PDF ou uma foto da sua fatura.</li>
+          <li><strong>Entenda</strong>: cada item explicado em português simples.</li>
+          <li><strong>Conteste</strong>: se algo parecer errado, você leva o texto pronto.</li>
         </ol>
-        <h2>Por que dá para confiar</h2>
-        <p>A inteligência artificial só lê a fatura. Quem aponta o problema são 24 regras testadas, cada uma com a base legal: Código de Defesa do Consumidor, regulamento da Anatel (Res. 765/2023), REN ANEEL 1.000/2021 e Resolução CMN 3.919/2010. Nome, CPF e endereço não são extraídos da fatura.</p>
-        <h2>O que a lei garante</h2>
-        <p>Quem paga uma cobrança indevida tem direito à devolução em dobro (CDC, art. 42, parágrafo único).</p>
-        <h2>O problema é grande</h2>
-        <p>Cobrança por serviço não contratado foi o problema de consumo nº 1 do Brasil em 2025: 286 mil casos, 28,7% das reclamações no ProConsumidor (<a href="https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/boletins-1/boletim_proconsumidor_sindec__2025_v8.pdf">boletim da Senacon</a>).</p>
         <h2>Ver um exemplo direto</h2>
+        <p>Abra uma fatura de exemplo já analisada, sem enviar nada. As marcas são fictícias.</p>
         <ul>
           <li><a href="/exemplo/telecom-1">Celular com serviços extras</a></li>
           <li><a href="/exemplo/energia-1">Conta de luz alta e leitura estimada</a></li>
           <li><a href="/exemplo/extrato-1">Extrato com cesta de tarifas e seguro</a></li>
           <li><a href="/exemplo/cartao-1">Cartão com seguro, tarifa e multa</a></li>
         </ul>
-        <h2>Comece</h2>
+        <h2>Para quem é</h2>
+        <p>Para quem paga as próprias contas e não sabe se está sendo cobrado certo. Quem prefere ir com calma tem o modo passo a passo, com uma pergunta por tela e botões grandes.</p>
         <ul>
-          <li><a href="/analisar">Enviar minha fatura</a></li>
-          <li><a href="/guiado">Modo passo a passo, com botões grandes</a></li>
-          <li><a href="/glossario">Glossário: TUSD, ICMS, SVA, bandeira tarifária e outros termos</a></li>
-          <li><a href="/comparar">Comparar duas faturas</a></li>
-          <li><a href="/painel">Painel coletivo das cobranças mais comuns</a></li>
-          <li><a href="/simulador-whatsapp">Simulador do bot no WhatsApp</a></li>
-          <li><a href="/privacidade">Privacidade</a></li>
+          <li><strong>Telecom:</strong> celular, internet e TV por assinatura.</li>
+          <li><strong>Luz:</strong> conta de energia, com consumo, leitura e bandeira tarifária.</li>
+          <li><strong>Banco:</strong> extrato da conta, com tarifas e pacotes de serviços.</li>
+          <li><strong>Cartão de crédito:</strong> fatura, com anuidade, seguros, tarifas e encargos.</li>
         </ul>
+        <h2>O que o HumanoBill faz</h2>
+        <ol>
+          <li><strong>Entende:</strong> cada item da fatura ganha uma frase simples, como “Imposto estadual cobrado sobre a energia”.</li>
+          <li><strong>Detecta:</strong> 24 regras apontam o que está indevido ou suspeito, sempre com o trecho original da fatura e o artigo da lei.</li>
+          <li><strong>Pergunta:</strong> “Você contratou este serviço?” Um toque em “Não contratei” reavalia na hora.</li>
+          <li><strong>Calcula:</strong> quanto parece indevido e quanto dá para recuperar, em dobro se já foi pago.</li>
+          <li><strong>Contesta:</strong> entrega o texto pronto para colar no chat, WhatsApp ou e-mail da empresa, com o passo a passo de onde reclamar (SAC, agência reguladora, consumidor.gov.br ou Banco Central) e os prazos.</li>
+        </ol>
+        <h2>Por que dá para confiar</h2>
+        <ul>
+          <li>A inteligência artificial só lê a fatura. Quem aponta o problema são 24 regras fixas e testadas: a mesma fatura sempre dá o mesmo resultado.</li>
+          <li>Cada regra cita a norma: Código de Defesa do Consumidor, Regulamento Geral de Direitos do Consumidor de Serviços de Telecomunicações da Anatel (Res. 765/2023), REN ANEEL 1.000/2021 e Resolução CMN 3.919/2010. Regra cuja base legal ainda não foi conferida em fonte oficial nunca acusa cobrança indevida: só marca como suspeita.</li>
+          <li>O arquivo da fatura fica só na memória durante a análise e não é guardado. Nome, CPF e endereço não são extraídos, e o resultado, sem dados pessoais, é apagado em 30 dias. A leitura é feita pelo Google Gemini. <a href="/privacidade">Política de privacidade</a></li>
+          <li>O código é aberto e pode ser conferido no GitHub, com 874 testes automatizados em Rust e 347 no site. <a href="https://github.com/HeitorM50/humanobill">Ver o código</a></li>
+        </ul>
+        <h2>O que a lei garante</h2>
+        <p>Quem paga uma cobrança indevida tem direito à devolução em dobro do que pagou, com correção monetária e juros (Código de Defesa do Consumidor, art. 42, parágrafo único). O HumanoBill calcula quanto dá para pedir de volta e prepara o texto da contestação.</p>
+        <h2>O problema é grande</h2>
+        <p>Cobrança por serviço não contratado foi o problema de consumo nº 1 do Brasil em 2025: 286 mil reclamações, 28,7% do total registrado no ProConsumidor. <a href="https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/boletins-1/boletim_proconsumidor_sindec__2025_v8.pdf">Fonte: boletim da Senacon</a></p>
+        <p>O HumanoBill é finalista do Hack Brasil 2026, na trilha Pagamentos e finanças.</p>
         <p>Para usar o HumanoBill, ative o JavaScript no navegador.</p>
-        <p>Conteúdo informativo; o HumanoBill não é orientação jurídica.</p>
       </main>
+      <footer>
+        <p>Conteúdo informativo, não é orientação jurídica.</p>
+        <nav aria-label="Rodapé">
+          <ul>
+            <li><a href="/comparar">Comparar duas faturas</a></li>
+            <li><a href="/painel">O que já encontramos</a></li>
+            <li><a href="/simulador-whatsapp">Simulador de conversa</a></li>
+          </ul>
+        </nav>
+      </footer>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
