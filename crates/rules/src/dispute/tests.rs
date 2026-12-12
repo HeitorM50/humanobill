@@ -531,3 +531,62 @@ fn contestacao_de_cartao_cita_a_fatura_o_cdc_52_e_pede_estorno_na_proxima() {
     let estorno = &roteiro[roteiro.len() - 2].say;
     assert!(estorno.contains("estorno na próxima fatura"), "{estorno}");
 }
+
+// #93: na energia-1, ENE-02 e ENE-03 apontam i1 e i2. Somados davam R$ 358,40,
+// mais que a fatura inteira (R$ 331,82).
+#[test]
+fn energia_1_nao_soma_em_dobro_ene02_e_ene03() {
+    let bill = fixture("energia-1");
+    let fs = evaluate(&bill, &Answers::new()).findings;
+    let pick = |rule: &str| {
+        fs.iter()
+            .find(|f| f.rule_id == rule)
+            .unwrap_or_else(|| panic!("energia-1 sem {rule}"))
+    };
+    let (ene02, ene03) = (pick("ENE-02"), pick("ENE-03"));
+    let mut items02 = ene02.item_refs.clone();
+    let mut items03 = ene03.item_refs.clone();
+    items02.sort();
+    items03.sort();
+    assert_eq!(items02, ["i1", "i2"]);
+    assert_eq!(items03, items02);
+    assert_eq!(ene02.amount_cents + ene03.amount_cents, 35840);
+
+    for refs in [vec![ene02, ene03], vec![ene03, ene02]] {
+        let d = build(&bill, &refs, None, None).unwrap();
+        assert_eq!(d.total_cents, 25920);
+        assert!(d.total_cents <= bill.total_cents);
+        assert_eq!(bill.total_cents, 33182);
+        assert!(d.text.contains(
+            "Total contestado: R$ 259,20.\nAlgumas cobranças aparecem em mais de um problema e foram contadas uma vez só no total.\n\n"
+        ));
+        // O roteiro de ligação usa o mesmo total.
+        let script = call_script(&bill, &refs, None);
+        assert!(
+            script
+                .iter()
+                .any(|s| s.say.contains("O total contestado é R$ 259,20."))
+        );
+        assert!(!script.iter().any(|s| s.say.contains("358,40")));
+    }
+}
+
+#[test]
+fn contestacao_sem_sobreposicao_nao_ganha_a_frase_nova() {
+    // telecom-2: 2 indevidos em itens diferentes.
+    let bill = fixture("telecom-2");
+    let fs = indevidos(&bill, &Answers::new());
+    let refs: Vec<&Finding> = fs.iter().collect();
+    assert_ne!(refs[0].item_refs, refs[1].item_refs);
+    let soma: Cents = refs.iter().map(|f| f.amount_cents).sum();
+    for paid in [None, Some(false), Some(true)] {
+        let d = build(&bill, &refs, paid, None).unwrap();
+        assert_eq!(d.total_cents, soma);
+        assert!(!d.text.contains("contadas uma vez só"));
+        // Formato de antes: uma linha em branco depois do total.
+        assert!(
+            d.text
+                .contains(&format!("Total contestado: {}.\n\n", brl(soma)))
+        );
+    }
+}

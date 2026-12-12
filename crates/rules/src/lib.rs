@@ -23,6 +23,8 @@ mod shared;
 mod telecom;
 mod text;
 
+use std::collections::BTreeMap;
+
 use humanobill_core::{
     Answers, BillKind, Cents, ExtractedBill, Finding, Question, RuleStatus, Severity,
 };
@@ -335,13 +337,42 @@ fn sort_findings(findings: &mut [Finding]) {
     });
 }
 
-/// Valor recuperável: soma dos achados `indevido`; em dobro se já pago (CDC art. 42).
+/// Total de um conjunto de achados sem contar duas vezes as mesmas cobranças.
+///
+/// Regras diferentes podem apontar as mesmas linhas da fatura, cada uma com a sua
+/// estimativa do valor envolvido (na energia-1, ENE-02 e ENE-03 apontam o consumo, i1 e
+/// i2). Somar as duas contestaria mais do que essas cobranças valem, e até mais que a
+/// fatura inteira. Por isso os achados são agrupados pelo conjunto de `item_refs` e cada
+/// grupo conta só o maior valor. Achado sem `item_refs` não se agrupa: conta sozinho.
+/// A soma é saturada, como no resto do crate. O front espelha esta regra em
+/// `apps/web/src/lib/findingsTotal.ts`.
+pub fn deduped_total(findings: &[&Finding]) -> Cents {
+    let mut groups: BTreeMap<Vec<&str>, Cents> = BTreeMap::new();
+    let mut loose: Cents = 0;
+    for f in findings {
+        let mut key: Vec<&str> = f.item_refs.iter().map(String::as_str).collect();
+        key.sort_unstable();
+        key.dedup();
+        if key.is_empty() {
+            loose = loose.saturating_add(f.amount_cents);
+        } else {
+            groups
+                .entry(key)
+                .and_modify(|v| *v = (*v).max(f.amount_cents))
+                .or_insert(f.amount_cents);
+        }
+    }
+    groups.values().fold(loose, |acc, &v| acc.saturating_add(v))
+}
+
+/// Valor recuperável: total dos achados `indevido` (sem soma dupla, ver [`deduped_total`]);
+/// em dobro se já pago (CDC art. 42).
 pub fn recoverable_cents(findings: &[Finding], paid: Option<bool>) -> Cents {
-    let base: Cents = findings
+    let unlawful: Vec<&Finding> = findings
         .iter()
         .filter(|f| f.severity == Severity::Unlawful)
-        .map(|f| f.amount_cents)
-        .fold(0, Cents::saturating_add);
+        .collect();
+    let base = deduped_total(&unlawful);
     if paid == Some(true) {
         base.saturating_mul(2)
     } else {
