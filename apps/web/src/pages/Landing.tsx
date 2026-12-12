@@ -9,6 +9,12 @@ import { Alert, Button, ButtonLink, Card, Icon, Paper, PaperHeader, PaperLine, P
 import { createDemoAnalysis, DEMO_GROUPS, DEMO_SAMPLES } from '../lib/api'
 import { formatBRL } from '../lib/format'
 
+/** Os mesmos exemplos do `<noscript>` do index.html (o teste de paridade confere). */
+const DIRECT_SAMPLES = DEMO_SAMPLES.filter((s) => ['telecom-1', 'energia-1', 'extrato-1', 'cartao-1'].includes(s.id))
+
+const LINK = 'font-semibold text-accent underline underline-offset-4'
+const SECTION = 'mx-auto max-w-page px-5 pb-8 md:px-10 md:pb-14'
+
 const STEPS = [
   { t: 'Envie', d: 'Mande o PDF ou uma foto da sua fatura.', img: sendUrl },
   { t: 'Entenda', d: 'Cada item explicado em português simples.', img: understandUrl },
@@ -64,6 +70,9 @@ export default function Landing() {
             <p className="max-w-md text-h4 leading-normal">
               Descubra em segundos se você está pagando o que não deve, e conteste com o texto pronto.
             </p>
+            <p className="max-w-md text-body">
+              Grátis e sem cadastro. Funciona com fatura de celular, internet e TV, conta de luz, extrato do banco e fatura do cartão de crédito.
+            </p>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button
                 variant="tertiary"
@@ -81,9 +90,17 @@ export default function Landing() {
               <ButtonLink to="/guiado" variant="onDark" className="min-h-14! sm:w-fit">Prefiro passo a passo</ButtonLink>
               <p className="text-caption">Uma coisa de cada vez, com botões grandes.</p>
             </div>
-            <p className="flex items-center gap-2 text-caption">
-              <Icon name="lock" size={16} />
-              Seus dados pessoais não são guardados.
+            <p className="flex gap-2 text-caption">
+              {/* Caixa da altura de uma linha: o cadeado fica alinhado com a primeira linha do texto. */}
+              <span className="flex h-[1.5em] items-center">
+                <Icon name="lock" size={16} />
+              </span>
+              <span>
+                O arquivo da fatura não é guardado, e nome, CPF e endereço não são extraídos.{' '}
+                <Link to="/privacidade" className="foco-sobre-azul font-semibold underline underline-offset-4">
+                  Como cuidamos dos seus dados
+                </Link>
+              </span>
             </p>
           </div>
           <HeroBill />
@@ -146,6 +163,86 @@ export default function Landing() {
             Veja o que o HumanoBill já encontrou
           </Link>
         </p>
+      </section>
+
+      {/* Fatos citáveis. O <noscript> do index.html repete estes títulos e textos (Landing.paridade.test.tsx). */}
+      <section aria-labelledby="exemplos-diretos" className={SECTION}>
+        <h2 id="exemplos-diretos" className="text-h2">Ver um exemplo direto</h2>
+        <p className="mt-4 max-w-text">Abra uma fatura de exemplo já analisada, sem enviar nada. As marcas são fictícias.</p>
+        <ul className="mt-4 max-w-text list-disc space-y-2 pl-6">
+          {DIRECT_SAMPLES.map((s) => (
+            <li key={s.id}>
+              <Link to={`/exemplo/${s.id}`} className={`inline-flex min-h-11.5 items-center ${LINK}`}>{s.title}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="para-quem" className={SECTION}>
+        <h2 id="para-quem" className="text-h2">Para quem é</h2>
+        <p className="mt-4 max-w-text">
+          Para quem paga as próprias contas e não sabe se está sendo cobrado certo. Quem prefere ir com calma tem o modo passo a passo, com uma pergunta por tela e botões grandes.
+        </p>
+        <ul className="mt-4 max-w-text list-disc space-y-2 pl-6">
+          <li><strong>Telecom:</strong> celular, internet e TV por assinatura.</li>
+          <li><strong>Luz:</strong> conta de energia, com consumo, leitura e bandeira tarifária.</li>
+          <li><strong>Banco:</strong> extrato da conta, com tarifas e pacotes de serviços.</li>
+          <li><strong>Cartão de crédito:</strong> fatura, com anuidade, seguros, tarifas e encargos.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="o-que-faz" className={SECTION}>
+        <h2 id="o-que-faz" className="text-h2">O que o HumanoBill faz</h2>
+        <ol className="mt-4 max-w-text list-decimal space-y-2 pl-6">
+          <li><strong>Entende:</strong> cada item da fatura ganha uma frase simples, como “Imposto estadual cobrado sobre a energia”.</li>
+          <li><strong>Detecta:</strong> 24 regras apontam o que está indevido ou suspeito, sempre com o trecho original da fatura e o artigo da lei.</li>
+          <li><strong>Pergunta:</strong> “Você contratou este serviço?” Um toque em “Não contratei” reavalia na hora.</li>
+          <li><strong>Calcula:</strong> quanto parece indevido e quanto dá para recuperar, em dobro se já foi pago.</li>
+          <li>
+            <strong>Contesta:</strong> entrega o texto pronto para colar no chat, WhatsApp ou e-mail da empresa, com o passo a passo de onde reclamar (SAC, agência reguladora, consumidor.gov.br ou Banco Central) e os prazos.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="confianca" className={SECTION}>
+        <h2 id="confianca" className="text-h2">Por que dá para confiar</h2>
+        <ul className="mt-4 max-w-text list-disc space-y-2 pl-6">
+          <li>A inteligência artificial só lê a fatura. Quem aponta o problema são 24 regras fixas e testadas: a mesma fatura sempre dá o mesmo resultado.</li>
+          <li>
+            Cada regra cita a norma: Código de Defesa do Consumidor, Regulamento Geral de Direitos do Consumidor de Serviços de Telecomunicações da Anatel (Res. 765/2023), REN ANEEL 1.000/2021 e Resolução CMN 3.919/2010. Regra cuja base legal ainda não foi conferida em fonte oficial nunca acusa cobrança indevida: só marca como suspeita.
+          </li>
+          <li>
+            O arquivo da fatura fica só na memória durante a análise e não é guardado. Nome, CPF e endereço não são extraídos, e o resultado, sem dados pessoais, é apagado em 30 dias. A leitura é feita pelo Google Gemini.{' '}
+            <Link to="/privacidade" className={LINK}>Política de privacidade</Link>
+          </li>
+          <li>
+            O código é aberto e pode ser conferido no GitHub, com 874 testes automatizados em Rust e 347 no site.{' '}
+            <a href="https://github.com/HeitorM50/humanobill" target="_blank" rel="noopener noreferrer" className={LINK}>Ver o código</a>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="lei" className={SECTION}>
+        <h2 id="lei" className="text-h2">O que a lei garante</h2>
+        <p className="mt-4 max-w-text">
+          Quem paga uma cobrança indevida tem direito à devolução em dobro do que pagou, com correção monetária e juros (Código de Defesa do Consumidor, art. 42, parágrafo único). O HumanoBill calcula quanto dá para pedir de volta e prepara o texto da contestação.
+        </p>
+      </section>
+
+      <section aria-labelledby="problema" className={SECTION}>
+        <h2 id="problema" className="text-h2">O problema é grande</h2>
+        <p className="mt-4 max-w-text">
+          Cobrança por serviço não contratado foi o problema de consumo nº 1 do Brasil em 2025: 286 mil reclamações, 28,7% do total registrado no ProConsumidor.{' '}
+          <a
+            href="https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/boletins-1/boletim_proconsumidor_sindec__2025_v8.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            Fonte: boletim da Senacon
+          </a>
+        </p>
+        <p className="mt-4 max-w-text">O HumanoBill é finalista do Hack Brasil 2026, na trilha Pagamentos e finanças.</p>
       </section>
     </>
   )
