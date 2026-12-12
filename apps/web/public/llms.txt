@@ -1,0 +1,32 @@
+# HumanoBill
+
+> Ferramenta gratuita e sem cadastro que lê faturas brasileiras de celular, internet e TV, conta de luz, extrato bancário e fatura de cartão de crédito. Explica cada linha em português simples, aponta cobranças indevidas ou suspeitas com o artigo da lei e entrega o texto da contestação pronto para enviar à empresa.
+
+O HumanoBill é feito para quem paga as próprias contas e não sabe se está sendo cobrado certo. A pessoa envia o PDF ou uma foto da fatura e recebe:
+
+- uma explicação simples de cada item da fatura;
+- os problemas encontrados por 24 regras fixas e testadas, cada uma com a base legal (Código de Defesa do Consumidor, RGC da Anatel — Res. 765/2023, REN ANEEL 1.000/2021 e Resolução CMN 3.919/2010);
+- quanto parece indevido e quanto dá para recuperar (devolução em dobro do que foi pago, pelo CDC, art. 42, parágrafo único);
+- o texto da contestação e o passo a passo de onde reclamar (SAC, agência reguladora, consumidor.gov.br ou Banco Central).
+
+A inteligência artificial (Google Gemini) só lê a fatura; quem aponta o problema são as regras, então a mesma fatura sempre dá o mesmo resultado. Regra cuja base legal ainda não foi conferida em fonte oficial nunca acusa cobrança indevida, só marca como suspeita. O arquivo não é guardado, nome, CPF e endereço não são extraídos, e o resultado é apagado em 30 dias.
+
+Conteúdo informativo; o HumanoBill não é orientação jurídica.
+
+## Páginas
+
+- [Início](https://humanobill.vercel.app/): o que o HumanoBill faz, para quem é e como funciona
+- [Enviar uma fatura](https://humanobill.vercel.app/analisar): análise de uma fatura própria, em PDF ou foto
+- [Modo passo a passo](https://humanobill.vercel.app/guiado): uma pergunta por tela, com botões grandes
+- [Exemplo: celular com serviços extras](https://humanobill.vercel.app/exemplo/telecom-1)
+- [Exemplo: conta de luz alta e leitura estimada](https://humanobill.vercel.app/exemplo/energia-1)
+- [Exemplo: extrato com cesta de tarifas e seguro](https://humanobill.vercel.app/exemplo/extrato-1)
+- [Exemplo: cartão com seguro, tarifa e multa](https://humanobill.vercel.app/exemplo/cartao-1)
+- [Glossário](https://humanobill.vercel.app/glossario): termos das faturas, como TUSD, ICMS, SVA e bandeira tarifária
+- [Comparar duas faturas](https://humanobill.vercel.app/comparar)
+- [Painel coletivo](https://humanobill.vercel.app/painel): cobranças indevidas mais comuns nas faturas enviadas, com anonimato (grupos com menos de 5 faturas não aparecem)
+- [Privacidade](https://humanobill.vercel.app/privacidade)
+
+## Código
+
+- [Repositório no GitHub](https://github.com/HeitorM50/humanobill): código aberto (MIT), com API em Rust e site em React
