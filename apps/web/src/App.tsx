@@ -14,6 +14,7 @@ import Privacy from './pages/Privacy'
 import CancelReminder from './pages/CancelReminder'
 import MyBills from './pages/MyBills'
 import WhatsAppSim from './pages/WhatsAppSim'
+import Exemplo from './pages/Exemplo'
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: false } } })
 
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="analisar" element={<Analyze />} />
             <Route path="r/:id" element={<Result />} />
             <Route path="r/:id/carta" element={<Letter />} />
+            <Route path="exemplo/:sample" element={<Exemplo />} />
             <Route path="guiado" element={<Guided />} />
             <Route path="guiado/:id" element={<Guided />} />
             <Route path="comparar" element={<Compare />} />
