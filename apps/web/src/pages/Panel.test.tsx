@@ -100,7 +100,7 @@ describe('#62: painel coletivo', () => {
 
   it('a página inicial e o rodapé levam ao painel', async () => {
     mount(() => json(vazio), '/')
-    const links = screen.getAllByRole('link', { name: /o que (o HumanoBill )?já encontr/i })
+    const links = screen.getAllByRole('link', { name: /painel coletivo/i })
     expect(links.length).toBeGreaterThanOrEqual(2)
     for (const l of links) expect(l).toHaveAttribute('href', '/painel')
     await userEvent.click(links[0])
