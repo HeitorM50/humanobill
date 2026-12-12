@@ -1,8 +1,9 @@
+import { dedupedTotal } from '../../lib/findingsTotal'
 import { formatBRL } from '../../lib/format'
 import type { Analysis } from '../../types/Analysis'
 
-const sum = (a: Analysis, sev: 'indevido' | 'suspeito') =>
-  a.findings.filter((f) => f.severity === sev).reduce((t, f) => t + f.amount_cents, 0)
+// Sem soma dupla: achados sobre as mesmas cobranças contam uma vez (#93).
+const sum = (a: Analysis, sev: 'indevido' | 'suspeito') => dedupedTotal(a.findings.filter((f) => f.severity === sev))
 
 /** O número grande do resultado e as frases que o acompanham. Vem dos achados e de `recoverable_cents`, sem conta nova. */
 export type ValueSummary = {

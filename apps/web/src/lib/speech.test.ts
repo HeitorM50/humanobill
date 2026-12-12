@@ -42,7 +42,7 @@ describe('buildSpeech', () => {
   })
 
   it('soma só os achados indevidos no valor que parece indevido', () => {
-    const second = { ...undue, id: 'TEL-03:i5', amount_cents: 100 }
+    const second = { ...undue, id: 'TEL-03:i5', item_refs: ['i5'], amount_cents: 100 }
     const lines = buildSpeech(withFindings([undue, second, finding]))
     expect(lines[1]).toBe('Parecem indevidos 6 reais e 23 centavos, em 2 cobranças.')
   })

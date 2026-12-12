@@ -1,4 +1,5 @@
 import type { Analysis } from '../types/Analysis'
+import { dedupedTotal } from './findingsTotal'
 import type { Severity } from '../types/Severity'
 
 /**
@@ -44,7 +45,8 @@ export function buildSpeech(analysis: Analysis): string[] {
 
   const sumOf = (severity: Severity) => {
     const list = findings.filter((f) => f.severity === severity)
-    return { count: list.length, cents: list.reduce((t, f) => t + f.amount_cents, 0) }
+    // Sem soma dupla: o mesmo valor que aparece na tela (#93).
+    return { count: list.length, cents: dedupedTotal(list) }
   }
   const undue = sumOf('indevido')
   const suspect = sumOf('suspeito')
