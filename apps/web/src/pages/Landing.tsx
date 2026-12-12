@@ -244,6 +244,25 @@ export default function Landing() {
         </p>
         <p className="mt-4 max-w-text">O HumanoBill é finalista do Hack Brasil 2026, na trilha Pagamentos e finanças.</p>
       </section>
+
+      {/* Prova social: resultados agregados da pesquisa do evento (tabela completa em docs/validacao). */}
+      <section aria-labelledby="pesquisa" className={SECTION}>
+        <h2 id="pesquisa" className="text-h2">O que disseram as primeiras pessoas que testaram</h2>
+        <p className="mt-4 max-w-text">
+          Fizemos uma pesquisa rápida com 10 pessoas no Hack Brasil 2026, em 12/12/2026, depois que elas abriram uma fatura de exemplo. É uma amostra pequena, não uma pesquisa estatística.
+        </p>
+        <ul className="mt-4 max-w-text list-disc space-y-2 pl-6">
+          <li>7 usariam o HumanoBill na próxima fatura, 2 talvez e 1 não respondeu. Ninguém disse que não usaria.</li>
+          <li>9 de 10 não conferem a fatura item por item sempre: 6 conferem às vezes e 3 nunca.</li>
+          <li>3 já tinham achado na fatura uma cobrança que não contrataram. Uma delas tentou pedir o dinheiro de volta e desistiu no meio.</li>
+          <li>Para confiar num app assim, o que mais pesou foi ver a avaliação de outras pessoas e ter certeza de que os dados estão protegidos.</li>
+        </ul>
+        <p className="mt-4 max-w-text">
+          <a href="https://github.com/HeitorM50/humanobill/blob/main/docs/validacao/pesquisa-2026-12-12.md" target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11.5 items-center ${LINK}`}>
+            Ver os resultados completos
+          </a>
+        </p>
+      </section>
     </>
   )
 }
