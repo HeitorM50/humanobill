@@ -194,7 +194,10 @@ export default function Landing() {
       <section aria-labelledby="o-que-faz" className={SECTION}>
         <h2 id="o-que-faz" className="text-h2">O que o HumanoBill faz</h2>
         <ol className="mt-4 max-w-text list-decimal space-y-2 pl-6">
-          <li><strong>Entende:</strong> cada item da fatura ganha uma frase simples, como “Imposto estadual cobrado sobre a energia”.</li>
+          <li>
+            <strong>Entende:</strong> cada item da fatura ganha uma frase simples, como “Imposto estadual cobrado sobre a energia”. Termos difíceis, como TUSD, ICMS e SVA, estão explicados no{' '}
+            <Link to="/glossario" className={LINK}>glossário de termos</Link>.
+          </li>
           <li><strong>Detecta:</strong> 24 regras apontam o que está indevido ou suspeito, sempre com o trecho original da fatura e o artigo da lei.</li>
           <li><strong>Pergunta:</strong> “Você contratou este serviço?” Um toque em “Não contratei” reavalia na hora.</li>
           <li><strong>Calcula:</strong> quanto parece indevido e quanto dá para recuperar, em dobro se já foi pago.</li>
@@ -227,6 +230,7 @@ export default function Landing() {
         <p className="mt-4 max-w-text">
           Quem paga uma cobrança indevida tem direito à devolução em dobro do que pagou, com correção monetária e juros (Código de Defesa do Consumidor, art. 42, parágrafo único). O HumanoBill calcula quanto dá para pedir de volta e prepara o texto da contestação.
         </p>
+        <p className="mt-2 max-w-text text-muted">Conteúdo informativo; o HumanoBill não é orientação jurídica.</p>
       </section>
 
       <section aria-labelledby="problema" className={SECTION}>
