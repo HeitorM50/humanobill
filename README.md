@@ -80,6 +80,12 @@ flowchart LR
 - **Responder ou corrigir não chama a IA de novo** — reavaliação em ~300 ms.
 - **Privacidade por desenho:** o arquivo vive só em memória durante a requisição; os logs têm apenas ids e latências (teste que captura os logs e procura conteúdo da fatura); o resultado expira em 30 dias (job diário no Postgres).
 
+Arquitetura em detalhe: [`docs/04-arquitetura.md`](./docs/04-arquitetura.md).
+
+### Segurança
+
+Sem login, de propósito: o resultado é acessado por um link com UUID v4 (122 bits aleatórios), sem dado pessoal, que expira em 30 dias. A API tem rate limit por IP, CORS restrito, limite de 10 MB com checagem do tipo real do arquivo, rota interna protegida por segredo em tempo constante, webhook do WhatsApp validado por HMAC, RLS em todas as tabelas e `cargo audit` no CI. Modelo de ameaça completo, com o arquivo ou teste de cada proteção: [`SECURITY.md`](./SECURITY.md).
+
 ### Base legal (conferida em fonte oficial)
 
 | Conta | Regras | Normas |
@@ -146,6 +152,17 @@ fixtures/        faturas sintéticas, resultados esperados e bandeiras oficiais
 migrations/      SQL do banco
 docs/            produto, requisitos, regras, arquitetura, roadmap, decisões
 ```
+
+## Modelo de negócio
+
+| | |
+|---|---|
+| **Mercado** | Cobrança por serviço não contratado é o problema de consumo nº 1 do país: 286 mil casos em 2025, 28,7% das reclamações ([Senacon](https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/boletins-1/boletim_proconsumidor_sindec__2025_v8.pdf)). Telecom e serviços financeiros são os setores mais reclamados no consumidor.gov.br ([UEPG](https://revistas.uepg.br/index.php/admpg/article/download/23945/209209219703/209209268936)). Todo brasileiro que paga conta de celular, internet, luz ou cartão é público. |
+| **Receita** | **Freemium:** a análise e a contestação são grátis, para sempre. Paga-se pelo acompanhamento: prazo do protocolo, escalada guiada, alertas de aumento, carta formal e histórico entre aparelhos. **Alternativa:** *success fee* sobre o valor efetivamente devolvido. |
+| **Canais** | **B2C** direto pelo site e pelo WhatsApp. **B2B2C:** Procons e associações de consumidores (o painel coletivo vira evidência para eles), bancos digitais e apps de finanças pessoais (a análise como recurso dentro do app; com Open Finance, sem upload). |
+| **Custo** | Uma chamada de IA por fatura; respostas e correções reavaliam só o motor de regras, sem IA. A operação de hoje custa **R$ 0/mês** (free tiers), e o custo marginal cresce com o volume de faturas, não com o uso. |
+| **Diferencial** | Quem usa IA para contestação de fatura hoje está **do lado da empresa** (CSU Digital, Algar Billy). Do lado do consumidor, não encontramos produto brasileiro que junte explicação da fatura, detecção com base legal e contestação pronta para telecom, energia, banco e cartão ([análise](./docs/01-visao-produto.md#concorrência)). |
+| **Riscos** | *Responsabilidade jurídica:* é informação ao consumidor, não advocacia; regra sem base legal confirmada nunca diz "indevido". *Erro da IA:* validação de soma e schema e tela para corrigir; quem acusa é a regra. *LGPD:* o arquivo não é guardado e o schema não tem dado pessoal. |
 
 ## Próximos passos
 
