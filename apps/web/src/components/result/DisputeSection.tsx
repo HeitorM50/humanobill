@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { createDispute } from '../../lib/api'
 import { letterPath } from '../../lib/letter'
 import { recordDispute } from '../../lib/history'
+import { dedupedTotal } from '../../lib/findingsTotal'
 import { formatBRL } from '../../lib/format'
 import type { Analysis } from '../../types/Analysis'
 import type { DisputeCallStep } from '../../types/DisputeCallStep'
@@ -187,7 +188,8 @@ export function DisputeSection({ analysis, selectedIds }: { analysis: Analysis; 
   })
   const generate = () => mutation.mutate({ key, baseKey })
 
-  const total = analysis.findings.filter((f) => selectedIds.includes(f.id)).reduce((t, f) => t + f.amount_cents, 0)
+  // Mesmo total da contestação gerada pela API (sem soma dupla, #93).
+  const total = dedupedTotal(analysis.findings.filter((f) => selectedIds.includes(f.id)))
   const n = selectedIds.length
   const calling = mode === 'ligar'
   const staleBase = done != null && done.baseKey !== baseKey
